@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Our Christmas Tree</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Berkshire+Swash&family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0c3124;--bg2:#113f30;--card:#164a39;--ink:#fbf6ea;--soft:#cfe0d6;--red:#e0393e;--gold:#f4c04e;--line:#2a6650}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip;
+ background-image:radial-gradient(#ffffff2e 1.3px,transparent 1.8px),radial-gradient(#ffffff1c 1px,transparent 1.5px);
+ background-size:46px 46px,73px 73px;background-position:0 0,20px 31px;animation:snow 40s linear infinite}
+@keyframes snow{to{background-position:0 460px,20px 761px}}
+.band{padding:clamp(22px,4vw,52px) max(5vw,16px)}
+.top{padding-bottom:8px;max-width:1240px;margin:auto}
+h1{font:400 clamp(38px,6vw,56px)/1.05 "Berkshire Swash",Georgia,serif;margin:0 0 14px;color:var(--ink);text-wrap:balance}
+h2{font:400 28px/1.1 "Berkshire Swash",Georgia,serif;margin:0 0 14px}
+.ribbon{background:var(--red);border-radius:14px;padding:12px 18px 14px;box-shadow:0 6px 0 #9e1f26;max-width:760px}
+.ribbon .lbl{color:#ffe7b0;font-weight:800;font-size:14px}
+.ribbon p{margin:2px 0 0;font-size:clamp(20px,2.6vw,26px);font-weight:800;line-height:1.2}
+.main{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:clamp(20px,3vw,40px);align-items:start;max-width:1240px;margin:auto;padding-top:22px}
+.fig{position:relative;aspect-ratio:4/5;width:100%;max-width:580px;margin:auto}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%;touch-action:manipulation}
+.fig.placing svg{cursor:crosshair}
+.orn{cursor:pointer;outline:none}
+.orn:focus-visible .hit{stroke:#fff;stroke-width:2}
+.orn.new .sw{animation:swing 1.6s ease-out;transform-box:fill-box;transform-origin:50% 0}
+@keyframes swing{0%{transform:rotate(22deg)}30%{transform:rotate(-14deg)}55%{transform:rotate(8deg)}80%{transform:rotate(-3deg)}100%{transform:none}}
+.hint{position:absolute;left:50%;bottom:4px;transform:translateX(-50%);background:var(--gold);color:#3a2600;font-weight:800;padding:8px 8px 8px 16px;border-radius:999px;display:flex;gap:10px;align-items:center;white-space:nowrap;box-shadow:0 4px 14px #0007;font-size:15px}
+.hint button{background:#3a2600;color:var(--gold);min-height:34px;padding:0 12px;font-size:14px}
+.pop{position:absolute;width:min(260px,80%);background:#fffaf0;color:#2a1d10;border-radius:14px;padding:14px 16px;box-shadow:0 10px 30px #0009;transform:translate(-50%,calc(-100% - 22px));z-index:3}
+.pop.below{transform:translate(-50%,22px)}
+.pop .q{font-size:13px;color:#7a5a3a;margin:0 26px 4px 0}
+.pop .a{font-size:20px;font-weight:800;line-height:1.25;margin:0 0 6px;overflow-wrap:anywhere}
+.pop .who{font-size:14px;color:#5d4a36;margin:0}
+.pop .x{position:absolute;top:6px;right:6px;background:none;color:#7a5a3a;min-height:32px;width:32px;padding:0;font-size:20px}
+.pop .del{margin-top:10px;background:#f3e3d0;color:#9e1f26;min-height:36px;font-size:14px}
+.count{text-align:center;color:var(--soft);margin:8px 0 0;font-size:15px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:22px clamp(16px,2.4vw,26px)}
+label,.lbl{display:block;font-weight:800;font-size:14px;margin:14px 0 6px;color:var(--soft)}
+select,input{width:100%;font:inherit;font-size:16px;min-height:46px;border-radius:12px;border:1px solid var(--line);background:#0e3829;color:var(--ink);padding:0 12px}
+select:focus-visible,input:focus-visible,button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.opt{width:52px;height:52px;border-radius:14px;border:2px solid var(--line);background:#0e3829;padding:0;display:grid;place-items:center;cursor:pointer}
+.opt[aria-pressed=true]{border-color:var(--gold);background:#1d5a45}
+.opt svg{width:34px;height:34px}
+.sw-c{width:44px;height:44px;border-radius:50%;border:3px solid transparent;cursor:pointer;padding:0;box-shadow:inset 0 -5px 0 #0003}
+.sw-c[aria-pressed=true]{border-color:#fff;outline:2px solid var(--gold)}
+button{font:inherit;font-weight:800;border:0;border-radius:12px;min-height:46px;padding:0 18px;cursor:pointer;color:var(--ink);background:#245c48}
+button.primary{background:var(--gold);color:#3a2600}
+button:disabled{opacity:.5;cursor:not-allowed}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+.note{min-height:1.4em;margin:12px 0 0;color:#ffd7a0;font-size:15px}
+.answers{max-width:1240px;margin:auto}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+.chip{min-height:40px;border-radius:999px;background:#164a39;border:1px solid var(--line);font-weight:600;font-size:15px;padding:0 14px}
+.chip[aria-pressed=true]{background:var(--ink);color:#0c3124;border-color:var(--ink)}
+ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:10px}
+li{background:var(--bg2);border:1px solid var(--line);border-radius:14px;padding:12px 14px;display:grid;grid-template-columns:30px minmax(0,1fr);gap:10px;align-items:center}
+li svg{width:30px;height:30px}
+li b{display:block;overflow-wrap:anywhere;line-height:1.3}
+li small{color:var(--soft);font-size:13px}
+.empty{color:var(--soft);grid-template-columns:1fr;background:none;border-style:dashed}
+@media(max-width:860px){.main{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){body{animation:none}.orn.new .sw{animation:none}}
+</style></head><body>
+<header class="band top">
+  <h1>Our Christmas Tree</h1>
+  <div class="ribbon"><span class="lbl" id="wk">Question of the week</span><p id="qNow"></p></div>
+</header>
+<main class="band main">
+  <section>
+    <div class="fig" id="fig">
+      <svg id="tree" viewBox="0 0 400 500" role="img" aria-label="Christmas tree with ornaments"></svg>
+      <div class="hint" id="hint" hidden><span id="hintTx">Tap a spot on the tree</span><button type="button" id="cancel">Cancel</button></div>
+      <div class="pop" id="pop" hidden role="dialog" aria-live="polite">
+        <button class="x" id="popX" aria-label="Close">×</button>
+        <p class="q" id="popQ"></p><p class="a" id="popA"></p><p class="who" id="popW"></p>
+        <button class="del" id="popDel" hidden>Take it down</button>
+      </div>
+    </div>
+    <p class="count" id="count"></p>
+  </section>
+  <section class="panel">
+    <h2>Hang an ornament</h2>
+    <form id="f" novalidate>
+      <label for="qSel">Question</label><select id="qSel"></select>
+      <label for="ans">Your answer</label><input id="ans" maxlength="60" autocomplete="off">
+      <label for="nm">Your name</label><input id="nm" maxlength="30" autocomplete="given-name" placeholder="First name">
+      <span class="lbl">Ornament</span><div class="opts" id="shapes"></div>
+      <span class="lbl">Colour</span><div class="opts" id="cols"></div>
+      <div class="btns"><button type="submit" class="primary" id="pick">Pick my spot</button><button type="button" id="auto">Hang it for me</button></div>
+      <p class="note" id="note"></p>
+    </form>
+  </section>
+</main>
+<section class="band answers">
+  <h2>Everyone's answers</h2>
+  <div class="chips" id="chips"></div>
+  <ul id="list"></ul>
+</section>
+<script>
+{
+const Q=[
+ {d:'2026-11-23',t:"What's your favorite Christmas song?",ph:'e.g. Jingle Bell Rock'},
+ {d:'2026-11-30',t:'Best Christmas movie of all time?',ph:'e.g. Elf'},
+ {d:'2026-12-07',t:'Favorite holiday cookie or treat?',ph:'e.g. Peanut butter blossoms'},
+ {d:'2026-12-14',t:'Favorite holiday tradition?',ph:'e.g. Matching pajamas on Christmas Eve'},
+ {d:'2026-12-21',t:'Best gift you ever gave or got?',ph:'e.g. My first bike'},
+ {d:'2026-12-28',t:"One thing you're looking forward to in 2027?",ph:'e.g. A beach vacation'}
+];
+const COLS=['#e0393e','#f4c04e','#3b82c4','#ef7fa8','#d9dee2','#9b6fd1'];
+const SHAPES=['ball','star','flake','bell'];
+const TIERS=[[190,405,150],[105,285,110],[40,170,72]];
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const svg=$('tree'),fig=$('fig');
+const today=new Date();const ymd=today.getFullYear()+'-'+String(today.getMonth()+1).padStart(2,'0')+'-'+String(today.getDate()).padStart(2,'0');
+let cur=0;Q.forEach((q,i)=>{if(ymd>=q.d)cur=i});
+const fmt=d=>new Date(d+'T12:00').toLocaleDateString('en-US',{month:'short',day:'numeric'});
+const end=d=>{const x=new Date(d+'T12:00');x.setDate(x.getDate()+6);return x.toLocaleDateString('en-US',{month:'short',day:'numeric'})};
+$('wk').textContent='Question of the week · '+fmt(Q[cur].d)+' – '+end(Q[cur].d);
+$('qNow').textContent=Q[cur].t;
+$('qSel').innerHTML=Q.slice(0,cur+1).map((q,i)=>`<option value="${i}">${i===cur?'This week: ':''}${esc(q.t)}</option>`).reverse().join('');
+$('qSel').value=cur;
+const setPh=()=>$('ans').placeholder=Q[+$('qSel').value].ph;setPh();
+let shape='ball',color=COLS[0],filter=cur,items=[],placing=false,lastAt=0,openId=null;
+const store={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const mine=store.get('xmasTreeMine',{});$('nm').value=store.get('xmasTreeName','');
+const API='https://script.google.com/macros/s/AKfycbyxXoDhvBkC-MIL5ZJtt7N4acUh-QPQ-G5TmOVs2fpPsJBKAPAPufR0I6suJ0uRsfw/exec';let busy=false;
+async function api(body){const r=body?await fetch(API,{method:'POST',body:JSON.stringify(body)}):await fetch(API+'?api=list&t='+Date.now());const j=await r.json();if(j&&j.error)throw new Error(j.error);return j}
+
+function shapeSvg(s,c){
+ if(s==='star'){let p='';for(let i=0;i<10;i++){const r=i%2?6:14,a=Math.PI/5*i-Math.PI/2;p+=(r*Math.cos(a)).toFixed(1)+','+(r*Math.sin(a)+1).toFixed(1)+' '}return `<line y1="-20" y2="-12" stroke="#e9d9a8" stroke-width="1.2"/><polygon points="${p}" fill="${c}" stroke="#0004" stroke-width="1"/><circle cx="-3" cy="-3" r="2" fill="#fff" opacity=".6"/>`}
+ if(s==='flake'){let l='';for(let i=0;i<3;i++){l+=`<line x1="0" y1="-13" x2="0" y2="13" transform="rotate(${i*60})"/><path d="M-4 -9 L0 -6 L4 -9 M-4 9 L0 6 L4 9" fill="none" transform="rotate(${i*60})"/>`}return `<line y1="-22" y2="-13" stroke="#e9d9a8" stroke-width="1.2"/><g stroke="${c}" stroke-width="2.8" stroke-linecap="round">${l}</g><circle r="2.5" fill="${c}"/>`}
+ if(s==='bell')return `<line y1="-21" y2="-13" stroke="#e9d9a8" stroke-width="1.2"/><circle cy="11" r="3.2" fill="#e8c35a"/><path d="M-12 9 Q-11 -1 -7 -7 Q0 -16 7 -7 Q11 -1 12 9 Z" fill="${c}" stroke="#0004" stroke-width="1"/><path d="M-6 -3 Q-5 -8 -1 -10" stroke="#fff" stroke-width="2" fill="none" opacity=".55" stroke-linecap="round"/>`;
+ return `<line y1="-22" y2="-15" stroke="#e9d9a8" stroke-width="1.2"/><rect x="-4" y="-16" width="8" height="5" rx="1" fill="#c9b37a"/><circle r="11.5" fill="${c}"/><path d="M-11 2 Q0 7 11 2" stroke="#fff3" stroke-width="2" fill="none"/><circle cx="-4" cy="-4" r="3.2" fill="#fff" opacity=".55"/>`;
+}
+function tierPath(ay,by,hw){let d=`M200 ${ay} L${200+hw} ${by}`;const n=Math.max(3,Math.round(hw/24)),st=2*hw/n;for(let i=0;i<n;i++){const x1=200+hw-st*(i+1);d+=` Q${(x1+st/2).toFixed(1)} ${by+16} ${x1.toFixed(1)} ${by}`}return d+'Z'}
+function drawTree(){
+ let s=`<defs><linearGradient id="g" x1="0" x2="1"><stop offset="0" stop-color="#3a9a66"/><stop offset=".55" stop-color="#1f7449"/><stop offset="1" stop-color="#11502f"/></linearGradient><radialGradient id="glow"><stop offset="0" stop-color="#ffe9a6" stop-opacity=".8"/><stop offset="1" stop-color="#ffe9a6" stop-opacity="0"/></radialGradient><filter id="sh" x="-50%" y="-50%" width="200%" height="200%"><feDropShadow dx="1.5" dy="2.5" stdDeviation="1.5" flood-opacity=".45"/></filter></defs>`;
+ s+=`<ellipse cx="200" cy="482" rx="190" ry="18" fill="#eef4f1"/><ellipse cx="200" cy="478" rx="150" ry="9" fill="#fff"/>`;
+ s+=`<rect x="182" y="395" width="36" height="50" fill="#6b4226"/><rect x="182" y="395" width="12" height="50" fill="#83532f"/>`;
+ s+=`<path d="M148 440 H252 L240 482 H160 Z" fill="#c62f35"/><path d="M148 440 H252 L249 452 H151 Z" fill="#f4c04e"/><path d="M160 482 L148 440 H170 L178 482 Z" fill="#fff" opacity=".12"/>`;
+ TIERS.forEach(([ay,by,hw],i)=>{ if(i)s+=`<path d="${tierPath(ay,by+7,hw)}" fill="#062a1a" opacity=".45"/>`; s+=`<path d="${tierPath(ay,by,hw)}" fill="url(#g)"/>`; s+=`<path d="${tierPath(ay,by,hw)}" fill="none" stroke="#5bbd85" stroke-width="2" opacity=".35"/>`});
+ s+=`<g fill="none" stroke="#f4c04e" stroke-width="4.5" stroke-linecap="round" stroke-dasharray=".1 9"><path d="M146 142 Q205 172 254 128"/><path d="M118 252 Q210 292 290 236"/><path d="M84 372 Q205 418 326 344"/></g>`;
+ s+=`<circle cx="200" cy="36" r="46" fill="url(#glow)"/>`;
+ let p='';for(let i=0;i<10;i++){const r=i%2?11:27,a=Math.PI/5*i-Math.PI/2;p+=(200+r*Math.cos(a)).toFixed(1)+','+(38+r*Math.sin(a)).toFixed(1)+' '}
+ s+=`<polygon points="${p}" fill="#f8c94f" stroke="#c9901d" stroke-width="2" stroke-linejoin="round"/><g id="orns"></g>`;
+ svg.innerHTML=s;
+}
+function inTree(x,y){return TIERS.some(([ay,by,hw])=>{if(y<ay+22||y>by+4)return false;const w=(y-ay)/(by-ay)*hw;return Math.abs(x-200)<w-13})}
+function freeSpot(){for(let k=0;k<400;k++){const x=55+Math.random()*290,y=65+Math.random()*340;if(inTree(x,y)&&items.every(o=>Math.hypot(o.x-x,o.y-y)>(k<250?26:16)))return[x,y]}for(;;){const x=55+Math.random()*290,y=65+Math.random()*340;if(inTree(x,y))return[x,y]}}
+function valid(o){return o&&typeof o.text==='string'&&o.text.trim()&&Number.isFinite(o.x)&&Number.isFinite(o.y)&&o.x>=0&&o.x<=400&&o.y>=0&&o.y<=500}
+const clean=o=>({...o,q:Number.isInteger(o.q)&&o.q>=0&&o.q<Q.length?o.q:0,color:COLS.includes(o.color)?o.color:COLS[0],shape:SHAPES.includes(o.shape)?o.shape:'ball',text:o.text.slice(0,60)});
+
+function render(){
+ const g=$('orns');if(!g)return;
+ const vis=items.slice().sort((a,b)=>(a.at||0)-(b.at||0));
+ g.innerHTML=vis.map(o=>`<g class="orn${o.id===lastAt&&lastAt?' new':''}" data-id="${esc(o.id)}" tabindex="0" role="button" aria-label="${esc(o.text)}" transform="translate(${o.x.toFixed(1)} ${o.y.toFixed(1)})" opacity="${filter==='all'||o.q===filter?1:.28}"><circle class="hit" r="17" fill="transparent"/><g class="sw" filter="url(#sh)">${shapeSvg(o.shape,o.color)}</g></g>`).join('');
+ const nq=items.filter(o=>o.q===cur).length;
+ $('count').textContent=items.length?`${items.length} ornament${items.length>1?'s':''} on the tree · ${nq} for this week's question`:'No ornaments yet. Be the first to hang one!';
+ const counts=Q.map((_,i)=>items.filter(o=>o.q===i).length);
+ $('chips').innerHTML=`<button class="chip" data-f="all" aria-pressed="${filter==='all'}">All (${items.length})</button>`+Q.slice(0,cur+1).map((q,i)=>`<button class="chip" data-f="${i}" aria-pressed="${filter===i}">${esc(q.t)} (${counts[i]})</button>`).join('');
+ const rows=vis.filter(o=>filter==='all'||o.q===filter).reverse();
+ $('list').innerHTML=rows.length?rows.map(o=>`<li><svg viewBox="-16 -22 32 38" aria-hidden="true">${shapeSvg(o.shape,o.color)}</svg><div><b>${esc(o.text)}</b><small>${esc(o.name||'Someone')}${filter==='all'?' · '+esc(Q[o.q].t):''}</small></div></li>`).join(''):'<li class="empty">No answers here yet. Hang the first ornament!</li>';
+ if(openId&&!items.some(o=>o.id===openId))closePop();
+}
+function openPop(id){
+ const o=items.find(x=>x.id===id);if(!o)return;openId=id;const p=$('pop');
+ $('popQ').textContent=Q[o.q].t;$('popA').textContent=o.text;
+ $('popW').textContent='— '+(o.name||'Someone');
+ $('popDel').hidden=!mine[o.id];
+ p.style.left=Math.min(Math.max(o.x/4,22),78)+'%';p.style.top=(o.y/5)+'%';p.classList.toggle('below',o.y<170);p.hidden=false;
+}
+function closePop(){$('pop').hidden=true;openId=null}
+function note(t){$('note').textContent=t}
+function startPlace(){if(!check())return;placing=true;fig.classList.add('placing');$('hintTx').textContent='Tap a spot on the tree';$('hint').hidden=false;closePop();if(window.innerWidth<860)fig.scrollIntoView({behavior:'smooth',block:'center'})}
+function stopPlace(){placing=false;fig.classList.remove('placing');$('hint').hidden=true}
+function check(){if(busy)return false;if(!$('ans').value.trim()){note('Write your answer first.');$('ans').focus();return false}note('');return true}
+function setItems(list){items=(list||[]).filter(valid).map(clean);render()}
+function setBusy(b){busy=b;['pick','auto'].forEach(i=>$(i).disabled=b)}
+function hang(x,y){
+ const name=$('nm').value.trim().slice(0,30);store.set('xmasTreeName',name);
+ const o={q:+$('qSel').value,text:$('ans').value.trim().slice(0,60),name,color,shape,x:Math.round(x),y:Math.round(y)};
+ stopPlace();setBusy(true);note('Hanging your ornament…');
+ api({action:'add',ornament:o}).then(r=>{setBusy(false);mine[r.id]=r.key;store.set('xmasTreeMine',mine);lastAt=r.id;filter=o.q;$('ans').value='';note('Hung! Tap any ornament to read it.');setItems(r.list);setTimeout(()=>{lastAt=0},1700)})
+   .catch(()=>{setBusy(false);note('That didn’t save. Please try again.')});
+}
+function load(){if(busy)return;api().then(setItems).catch(()=>note('Couldn’t load the tree. Refresh to try again.'))}
+
+$('shapes').innerHTML=SHAPES.map(s=>`<button type="button" class="opt" data-s="${s}" aria-label="${s==='flake'?'snowflake':s}" aria-pressed="${s===shape}"><svg viewBox="-16 -22 32 38">${shapeSvg(s,'#f4c04e')}</svg></button>`).join('');
+$('cols').innerHTML=COLS.map(c=>`<button type="button" class="sw-c" data-c="${c}" style="background:${c}" aria-label="colour ${c}" aria-pressed="${c===color}"></button>`).join('');
+$('shapes').addEventListener('click',e=>{const b=e.target.closest('[data-s]');if(!b)return;shape=b.dataset.s;$('shapes').querySelectorAll('.opt').forEach(x=>x.setAttribute('aria-pressed',x===b))});
+$('cols').addEventListener('click',e=>{const b=e.target.closest('[data-c]');if(!b)return;color=b.dataset.c;$('cols').querySelectorAll('.sw-c').forEach(x=>x.setAttribute('aria-pressed',x===b));$('shapes').querySelectorAll('svg').forEach((s,i)=>s.innerHTML=shapeSvg(SHAPES[i],color))});
+$('qSel').addEventListener('change',setPh);
+$('f').addEventListener('submit',e=>{e.preventDefault();startPlace()});
+$('auto').addEventListener('click',()=>{if(!check())return;const[x,y]=freeSpot();hang(x,y)});
+$('cancel').addEventListener('click',stopPlace);
+$('popX').addEventListener('click',closePop);
+$('popDel').addEventListener('click',()=>{const id=openId;closePop();if(!mine[id])return;api({action:'delete',id,key:mine[id]}).then(r=>{delete mine[id];store.set('xmasTreeMine',mine);setItems(r.list)}).catch(()=>note('Couldn’t take that one down.'))});
+$('chips').addEventListener('click',e=>{const b=e.target.closest('[data-f]');if(!b)return;filter=b.dataset.f==='all'?'all':+b.dataset.f;render()});
+svg.addEventListener('click',e=>{
+ if(placing){const pt=svg.createSVGPoint();pt.x=e.clientX;pt.y=e.clientY;const r=pt.matrixTransform(svg.getScreenCTM().inverse());if(inTree(r.x,r.y))hang(r.x,r.y);else $('hintTx').textContent='Oops, that’s off the tree. Try again';return}
+ const o=e.target.closest('.orn');if(o)openPop(o.dataset.id);else closePop();
+});
+svg.addEventListener('keydown',e=>{const o=e.target.closest&&e.target.closest('.orn');if(o&&(e.key==='Enter'||e.key===' ')){e.preventDefault();openPop(o.dataset.id)}});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){closePop();stopPlace()}});
+
+drawTree();render();load();
+setInterval(()=>{if(!document.hidden&&!placing)load()},20000);
+}
+</script>
+</body></html>
